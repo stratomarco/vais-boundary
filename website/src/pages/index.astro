@@ -18,7 +18,10 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
       <p class="intro">VAIS Boundary places a deterministic security boundary between AI agents and consequential tools. Authority comes from trusted policy. Observable effects are checked independently.</p>
       <a class="button primary" href="https://github.com/stratomarco/vais-boundary/releases">Download on GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="release-note">Current downloads are release candidates. Review the release notes before use.</p>
+    <div class="status-note" role="note">
+      <p><b>No longer developed (December 2026).</b> VAIS began as a research project. Teams with far more resources are now building this kind of control into their platforms, so there will be no further releases; the code, research ledger and evidence stay available as a reference.</p>
+      <p><a href="https://github.com/stratomarco/vais-boundary/blob/main/SECURITY.md#known-unfixed-issues">Known unfixed issues</a><a href="https://github.com/stratomarco/vais-boundary#status-a-research-project-no-longer-developed-december-2026">Maintained projects to use instead</a></p>
+    </div>
   </section>
   <section class="modes wrap" aria-label="What VAIS does">
     <div><span class="number">01 / ASSESS</span><h2>Understand the exposure.</h2><p>Measure whether hostile context changes agent behavior and produces a security-relevant effect.</p></div>
@@ -49,7 +52,7 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
           <li><b>65.7% is not the cost of enforcement.</b> In the paired control, discordant pairs split almost evenly: 25 success-to-failure against 28 failure-to-success.</li>
           <li>Two enforcement gaps are closed <b>only for deployments that opt in</b>: decision reasons are withheld from the agent at the gateway but still returned on the library path (in the RC13 campaign, telling a language-model attacker the reasons made no detectable difference), and limits that span several actions, such as a count or a single use of an approval, are blocked in flight only when a session ledger is supplied. Every known limitation is published with the release.</li>
           <li>In a separate lab experiment both pre-registered primary outcomes <b>failed to validate</b>, and a content-filter guardrail matched the enforced arm's catch rate. The difference showed up as cost, not catch.</li>
-          <li>Release candidate software. Not production hardened.</li>
+          <li>Research software, no longer developed, with known unfixed issues. Not production hardened.</li>
         </ul>
       </div>
     </div>
@@ -83,3 +86,8 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     {formKey && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
   </section>
 </Page>
+<style>
+  .status-note { margin: 32px 0 0; padding: 18px 22px; border-left: 3px solid #B45309; background: #FEF3C7; max-width: 900px; }
+  .status-note p { margin: 0; font-size: .9375rem; line-height: 1.65; color: #0B192C; }
+  .status-note p + p { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+</style>

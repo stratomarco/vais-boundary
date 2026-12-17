@@ -40,7 +40,7 @@ const faqs: { q: string; a: Part[] }[] = [
   },
   {
     q: 'Can I use it in production?',
-    a: ['Not yet. The current releases are release candidates and not production hardened. The code is licensed under Apache-2.0, which permits personal, research and commercial use.'],
+    a: ['No. VAIS is a research project and is no longer developed (December 2026), and it has ', { text: 'known unfixed issues', href: `${repo}/blob/main/SECURITY.md#known-unfixed-issues` }, '. For production, look at maintained projects such as Amazon Bedrock AgentCore Policy, Microsoft Agent Framework, NVIDIA OpenShell and the OWASP Agent Control Standard. The code stays available under Apache-2.0, which permits personal, research and commercial use.'],
   },
   {
     q: 'How do I report a vulnerability or give feedback?',
