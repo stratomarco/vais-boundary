@@ -90,8 +90,10 @@ STUDIES = (
           results=("experiments/dogwood-expressibility/RESULTS.md",),
           note="Round 1 as registered; round 2 exploratory, with the application's own mints declared."),
     Study("The accounts-payable workflow end to end, with models as the agent", ("experiments/integration-evaluation",),
-          "not yet run",
-          note="Draft; not yet registered and not yet run (workflow integration, step 4)."),
+          f"{ARCHIVE} `evidence/1.0.0/integration-evaluation/`",
+          registrations=("experiments/integration-evaluation/PREREGISTRATION.md",),
+          results=("experiments/integration-evaluation/RESULTS.md",),
+          note="The registration file was added as a draft; it was registered at ea0bf6c on 2026-11-13 and run on 2026-11-23."),
 )
 
 

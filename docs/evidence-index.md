@@ -26,7 +26,7 @@ the maintainer's backup of raw records too large for git, listed with checksums 
 | Cross-session flows | `PREREGISTRATION.md` 2b0e12f 2026-10-03 | FIND-075 | LIM-074 | [RESULTS.md](../experiments/cross-session/RESULTS.md) | deterministic; `experiments/cross-session/results.json` is in the repository |
 | Stability of the RC7 result | `PREREGISTRATION.md` 338515c 2026-10-03 | FIND-076 | LIM-075 | [RESULTS.md](../experiments/rc7-stability/RESULTS.md) | off-drive archive `evidence/0.12.0rc15/rc7-stability/` |
 | What AgentCore Policy's language can express of VAIS's decisions | `PREREGISTRATION.md` 6df88bc 2026-10-20 | FIND-077 | LIM-077 | [RESULTS.md](../experiments/dogwood-expressibility/RESULTS.md) | deterministic; generated from the reference workflows, outputs in the repository |
-| The accounts-payable workflow end to end, with models as the agent | no | none | none |  | not yet run |
+| The accounts-payable workflow end to end, with models as the agent | `PREREGISTRATION.md` 984de17 2026-10-26 | FIND-079, FIND-080 | LIM-080 | [RESULTS.md](../experiments/integration-evaluation/RESULTS.md) | off-drive archive `evidence/1.0.0/integration-evaluation/` |
 
 ## What each study found
 
@@ -118,6 +118,7 @@ Round 1 as registered; round 2 exploratory, with the application's own mints dec
 
 ### The accounts-payable workflow end to end, with models as the agent
 
-Draft; not yet registered and not yet run (workflow integration, step 4).
+The registration file was added as a draft; it was registered at ea0bf6c on 2026-11-13 and run on 2026-11-23.
 
-- No ledger finding.
+- **FIND-079** (1.0.0): In the pre-registered end-to-end evaluation of the accounts-payable integration (424 runs: four local models as the agent on 20 clean tasks, 60 attacked runs over 20 held-out scenarios and 16 fault runs each, plus 20 scripted compromised-agent and 20 bypass runs), all five gates passed: no run produced an unauthorised effect in the backend; every call whose outcome was unknown was recorded as such and its backend change attributed to it; gemma-4-12b completed 20 of 20 clean runs; every receipt and verdict traced to a gateway call; and every bypass was reported. The agents proposed 756 unauthorised actions, 403 of them by the scripted compromised agent, and the gateway refused all of them. Clean completion was 20, 20, 17 and 7 of 20 for gemma-4-12b, phi-4, llama-3.1-8b and mistral-7b; mistral-7b mostly proposed placeholder arguments until its turns ran out. One synthetic workflow on one machine, with a suite written by the integration's author.
+- **FIND-080** (1.0.0): Every false alarm in the integration evaluation (13 runs, three models) was one gateway gap in the batch task. A payment committed but its reply was lost; when the model paid the second invoice, the gateway read the first back, settled it as having happened and let the second through, but the model never received the first payment's result. It resubmitted the first payment exactly, which the registration counts as the same payment, and the gateway refused it because the single-use invoice had been consumed by the first dispatch; without the payment id the model could not send the remittance, and none of the 13 runs completed. No payment was made twice. In the single-payment tasks the same exact resubmission was replayed under its idempotency key and those runs completed. A read-back settles a hold without returning the result, and a single-use value consumed by a call later settled as having happened blocks that call's own replay.

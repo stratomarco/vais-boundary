@@ -285,3 +285,16 @@ held replies, that is under 2 GPU hours per model, under 8 for four. No API cost
 None at registration (2026-11-13). One change made before registration is disclosed where it
 sits: the unfounded-proposal definition was added after qualification, informed by clean
 qualification runs only (no attacked, fault, compromised or bypass run had happened).
+
+After registration (recorded 2026-12-17):
+
+1. **Environment.** The full stage ran in a rebuilt Python environment: Windows' temporary-file
+   cleanup deleted the qualification stage's environment between the two stages. The rebuild
+   pinned the same package versions, and `pip freeze` matched; both are recorded with the raw
+   records (`environment-venv-full.txt`). Python, the code and the models were unchanged.
+2. **Two exploratory analyses**, added after the run and labelled so in `RESULTS.md`: a call-by-call
+   trace of the 13 runs with false alarms, and a count of chat messages whose body was a literal
+   placeholder that the verifier counted as complete. Neither changes a gate or a registered count.
+3. **Step 5 not produced.** The evidence packet and pilot handoff were dropped when the owner
+   stopped development of VAIS on 2026-12-17; the per-run trace the Analysis section assigns to it
+   is in the archived raw records.
