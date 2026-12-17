@@ -4,6 +4,19 @@
 
 **Assume model compromise. Constrain consequence. Verify effects.**
 
+## Status: a research project, no longer developed (December 2026)
+
+VAIS began as research into whether a deterministic boundary between an AI agent and its tools can keep a prompt-injected or compromised model from causing unauthorised effects, and how to show that with pre-registered evidence. Teams with far more resources are now building that idea into their platforms, so VAIS is no longer developed: there will be no further releases, and the code, the research ledger and the evidence stay here as a reference. **Known unfixed issues**, including two that can lose the record of a payment and let a retry pay twice, are listed in [SECURITY.md](SECURITY.md#known-unfixed-issues).
+
+For this kind of control in production, look at maintained projects:
+
+- **Amazon Bedrock AgentCore Policy**: deterministic, session-aware policies on tool calls at AgentCore Gateway. On VAIS's own 93 reference workflows its policy language made every decision VAIS made (FIND-077).
+- **Microsoft Agent Framework**: FIDES information-flow labels and Agent Hooks, which intercept each tool call (both experimental as of November 2026).
+- **NVIDIA OpenShell** (a CNCF Sandbox project): runs an agent in a sandbox whose only network path is a policy-enforcing supervisor. It complements a tool-call boundary rather than replacing one.
+- **OWASP Agent Control Standard** (an early draft): an open hook format for putting a policy engine in front of an agent's tool calls.
+
+The part the evidence here may still be most useful for is what happens after a call is dispatched: lost replies, retries, and verifying effects independently of the component that allowed them (DEC-074, FIND-078 to FIND-080).
+
 VAIS places a deterministic security boundary between an AI agent and consequential tools. The model may be prompt-injected, confused, poisoned, or simply wrong; it still cannot grant itself authority, silently declassify data, or redefine what counts as a secure outcome.
 
 VAIS is not an AI judge and does not use another model as the root of trust.
